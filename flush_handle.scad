@@ -21,13 +21,19 @@ cut_r  = 10.25;     // corner radius of the cutout
 /* [Handle] */
 part    = "both";   // [both, head, nut]
 play    = 0.25;     // clearance to the cutout on each side
-mid_gap = 0.2;      // gap between the halves inside the door
+mid_gap = 1;        // gap between the sleeve ends: the screws clamp the rings, not the halves
 wall    = 2;
-chamfer = 1.2;      // 45 degree chamfers: finger opening and sleeve end
+chamfer = 1.2;      // 45 degree chamfer of the finger opening
+end_c   = 0.4;      // 45 degree lead-in on the sleeve end
 fillet  = 3;        // rounded outer edge of the trim ring
 ring_w  = 4.784;    // trim ring: how far it reaches past the sleeve
 ring_h  = 4;        // trim ring: thickness on the door face
 boss_l  = 10;       // solid block for the screw at each end
+
+/* [Lap joint: tongue on the head half, rebate in the nut half] */
+tongue_t = 0.8;     // tongue thickness, flush with the finger opening
+tongue_h = 2.5;     // how far it sticks out of the sleeve end
+tongue_c = 0.2;     // clearance of the tongue in the rebate
 
 /* [Print] */
 layer_h = 0.2;      // slicer layer height
@@ -50,6 +56,8 @@ pass_w = width - 2 * wall;
 half_h = ring_h + (door_t - mid_gap) / 2;  // height of one half
 total  = door_t + 2 * ring_h;              // outer face to outer face
 screw_x = length / 2 - wall - boss_l / 2;
+// rebate deeper than the tongue, so the tongue never bottoms out
+rebate_h = tongue_h + 0.2;
 
 // longest standard screw that stays inside the handle
 screw_l = max([for (l = screws) if (l <= total - head_depth) l]);
@@ -58,6 +66,8 @@ nut_h = ceil(max(nut_h_min, total - head_depth - screw_l + nut_t) / layer_h - 0.
 
 assert(fillet <= ring_h, "fillet larger than the ring thickness");
 assert(pass_l > 40, "cutout too short for two screw bosses and the fingers");
+assert(half_h - ring_h >= rebate_h, "door too thin for the lap joint");
+assert(tongue_t + tongue_c <= wall - end_c - 0.4, "tongue too thick for the wall");
 assert(half_h > nut_h + 2, "door too thin for this screw");
 echo(str("screws: 2x M3x", screw_l, " socket head, 2x M3 hex nut; nut pocket ", nut_h, " mm deep"));
 
@@ -74,7 +84,7 @@ module half() {
     difference() {
         union() {
             trim_ring();
-            chamfered_extrude(half_h, chamfer, c_bottom = 0)
+            chamfered_extrude(half_h, end_c, c_bottom = 0)
                 rounded_rect([length, width], radius, center = true);
         }
         // finger opening with a lead-in on the outer face
@@ -87,16 +97,35 @@ module half() {
     }
 }
 
-module head_half()
+// finger opening outline grown by d
+module opening(d = 0)
+    rounded_rect([pass_l + 2 * d, pass_w + 2 * d], radius - wall + d, center = true);
+
+module tongue()
+    translate([0, 0, half_h - eps]) difference() {
+        chamfered_extrude(tongue_h + eps, 0.3, c_bottom = 0) opening(tongue_t);
+        translate([0, 0, -eps]) linear_extrude(tongue_h + 3 * eps) opening();
+    }
+
+module rebate()
+    translate([0, 0, half_h - rebate_h]) difference() {
+        linear_extrude(rebate_h + eps) opening(tongue_t + tongue_c);
+        translate([0, 0, -eps]) linear_extrude(rebate_h + 3 * eps) opening(-eps);
+    }
+
+module head_half() {
+    tongue();
     difference() {
         half();
         for (x = [-screw_x, screw_x]) translate([x, 0, 0])
             bridged_counterbore(size = "M3", h_total = half_h + eps, layer_h = layer_h);
     }
+}
 
 module nut_half()
     difference() {
         half();
+        rebate();
         for (x = [-screw_x, screw_x]) translate([x, 0, 0])
             hex_nut_trap(style = "bottom", size = "M3", h = nut_h, l = half_h + eps, layer_h = layer_h);
     }

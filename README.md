@@ -17,7 +17,13 @@ and the trim ring covers the edge of the cutout.
 | `cut_l`, `cut_w` | 101, 30.5 | length and width of the cutout |
 | `cut_r` | 10.25 | corner radius of the cutout |
 | `play` | 0.25 | clearance to the cutout on each side |
+| `mid_gap` | 1 | gap between the sleeve ends inside the door |
 
+- **Joint:** the sleeves are 1 mm short of meeting, so the screws press the
+  trim rings against the door even if the door is up to 1 mm thinner than set.
+  A thin tongue on the head half slides into a rebate in the nut half; it centres
+  the halves and covers the door edge. Inside the opening a groove about 1 mm
+  wide and 1 mm deep remains at the tip of the tongue.
 - **Rendering:** `.\render.ps1 -DoorT 18 -CutL 101 -CutW 30.5 -CutR 10.25` writes
   `output/flush_handle_head.stl` and `output/flush_handle_nut.stl`.
 - **Hardware:** 2x M3 socket head screw (ISO 4762), 2x M3 hex nut. The screw
@@ -47,7 +53,13 @@ druhé šestihranné matice. Otvor je průchozí a příruba zakryje hranu výř
 | `cut_l`, `cut_w` | 101, 30,5 | délka a šířka výřezu |
 | `cut_r` | 10,25 | poloměr rohů výřezu |
 | `play` | 0,25 | vůle k výřezu na každé straně |
+| `mid_gap` | 1 | mezera mezi konci pouzder uvnitř dveří |
 
+- **Spoj:** pouzdrům do sebe chybí 1 mm, takže šrouby přitlačí příruby ke
+  dveřím, i když jsou dveře až o 1 mm tenčí, než je zadáno. Tenký jazýček na
+  polovině s hlavami zajíždí do vybrání v polovině s maticemi; vystředí poloviny
+  a zakryje hranu dveří. V otvoru zůstane u konce jazýčku drážka asi 1 mm
+  široká a 1 mm hluboká.
 - **Render:** `.\render.ps1 -DoorT 18 -CutL 101 -CutW 30.5 -CutR 10.25` vytvoří
   `output/flush_handle_head.stl` a `output/flush_handle_nut.stl`.
 - **Spojovací materiál:** 2x šroub M3 s válcovou hlavou (ISO 4762), 2x
