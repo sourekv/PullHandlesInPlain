@@ -1,0 +1,6 @@
+# slicer and third-party model files (may contain personal data or a foreign licence)
+*.3mf
+*.zip
+
+HANDOFF.md
+.claude/settings.local.json
