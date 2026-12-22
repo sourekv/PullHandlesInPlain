@@ -4,40 +4,64 @@
 
 ## English
 
-Flush pull handle for FDM printing: a through sleeve pushed into a cutout, with
-a trim ring around it and two snap tongues with a round bead. Opening of the
-sleeve 96.5 x 26 mm, outside 100.5 x 30 mm, trim ring 110 x 39.6 mm, total
-height 25.1 mm.
+Flush pull handle through a door, for FDM printing. Two halves are pushed into
+the cutout from both sides and bolted together with two M3 screws: one half
+holds the socket head screws, the other the hex nuts. The opening goes through,
+and the trim ring covers the edge of the cutout.
 
 ![Preview](output/preview.png)
 
-- `flush_handle.scad` - parametric OpenSCAD model, `output/flush_handle.stl`
-  is rendered from it by `render.ps1`.
-- `Fusion360/madlo.f3d` - the original Fusion 360 design.
-- **Printing:** trim ring on the bed, as the STL is saved. The only overhang is
-  the underside of the two beads (about 1 mm, about 20 degrees from
-  horizontal). Not test printed from this STL yet.
+| Parameter | Default | Meaning |
+|---|---|---|
+| `door_t` | 18 | door thickness |
+| `cut_l`, `cut_w` | 101, 30.5 | length and width of the cutout |
+| `cut_r` | 10.25 | corner radius of the cutout |
+| `play` | 0.25 | clearance to the cutout on each side |
+
+- **Rendering:** `.\render.ps1 -DoorT 18 -CutL 101 -CutW 30.5 -CutR 10.25` writes
+  `output/flush_handle_head.stl` and `output/flush_handle_nut.stl`.
+- **Hardware:** 2x M3 socket head screw (ISO 4762), 2x M3 hex nut. The screw
+  length follows from the door thickness and is printed by OpenSCAD in the
+  console; for an 18 mm door M3x20.
+- **Printing:** both halves trim ring on the bed, as the STL files are saved, no
+  supports. The only overhangs are short bridges in the screw head bore and the
+  nut pocket (at most about 6 mm). The rounded ring edge ends in a 45 degree
+  slope at the bed. Not test printed yet.
 - **Building:** needs
   [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib). Clone it next
   to this project and add the parent folder to `OPENSCADPATH`.
+- `Fusion360/madlo.f3d` - the earlier one-piece snap-in design this one grew
+  from.
 
 ## Česky
 
-Zapuštěné madlo pro FDM tisk: průchozí pouzdro zasunuté do výřezu, s lemovací
-přírubou a dvěma západkami s oblou hranou. Otvor pouzdra 96,5 x 26 mm, vnějšek
-100,5 x 30 mm, příruba 110 x 39,6 mm, celková výška 25,1 mm.
+Zapuštěné průchozí madlo do dveří pro FDM tisk. Dvě poloviny se zasunou do
+výřezu z obou stran a stáhnou dvěma šrouby M3: v jedné jsou hlavy šroubů, ve
+druhé šestihranné matice. Otvor je průchozí a příruba zakryje hranu výřezu.
 
 ![Náhled](output/preview.png)
 
-- `flush_handle.scad` - parametrický model v OpenSCADu, `output/flush_handle.stl`
-  z něj renderuje `render.ps1`.
-- `Fusion360/madlo.f3d` - původní návrh ve Fusion 360.
-- **Tisk:** přírubou na podložce, jak je STL uložené. Jediný převis je spodek
-  dvou oblých hran (asi 1 mm, asi 20 stupňů od vodorovné). Z tohoto STL zatím
-  nebylo zkušebně tištěno.
+| Parametr | Výchozí | Význam |
+|---|---|---|
+| `door_t` | 18 | síla dveří |
+| `cut_l`, `cut_w` | 101, 30,5 | délka a šířka výřezu |
+| `cut_r` | 10,25 | poloměr rohů výřezu |
+| `play` | 0,25 | vůle k výřezu na každé straně |
+
+- **Render:** `.\render.ps1 -DoorT 18 -CutL 101 -CutW 30.5 -CutR 10.25` vytvoří
+  `output/flush_handle_head.stl` a `output/flush_handle_nut.stl`.
+- **Spojovací materiál:** 2x šroub M3 s válcovou hlavou (ISO 4762), 2x
+  šestihranná matice M3. Délka šroubu vyplývá ze síly dveří a OpenSCAD ji vypíše
+  do konzole; pro dveře 18 mm M3x20.
+- **Tisk:** obě poloviny přírubou na podložce, jak jsou STL uložené, bez podpěr.
+  Jediné převisy jsou krátké mosty v zahloubení pro hlavu a v kapse na matici
+  (nejvýš asi 6 mm). Zaoblený okraj příruby končí u podložky zkosením 45 stupňů.
+  Zatím nebylo zkušebně tištěno.
 - **Sestavení:** potřebuje
   [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib). Naklonuj ji
   vedle tohoto projektu a nadřazenou složku přidej do `OPENSCADPATH`.
+- `Fusion360/madlo.f3d` - dřívější jednodílný nacvakávací návrh, ze kterého
+  madlo vychází.
 
 ## License
 
