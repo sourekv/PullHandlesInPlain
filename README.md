@@ -2,6 +2,8 @@
 
 [English](#english) | [Česky](#česky)
 
+![Mounted handle / Namontované madlo](images/mounted.jpg)
+
 ## English
 
 Flush pull handle through a door, for FDM printing. Two halves are pushed into
@@ -32,7 +34,7 @@ and the trim ring covers the edge of the cutout.
 - **Printing:** both halves trim ring on the bed, as the STL files are saved, no
   supports. The only overhangs are short bridges in the screw head bore and the
   nut pocket (at most about 6 mm). The rounded ring edge ends in a 45 degree
-  slope at the bed. Not test printed yet.
+  slope at the bed. Printed and mounted (photo above).
 - **Building:** needs
   [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib). Clone it next
   to this project and add the parent folder to `OPENSCADPATH`.
@@ -68,7 +70,7 @@ druhé šestihranné matice. Otvor je průchozí a příruba zakryje hranu výř
 - **Tisk:** obě poloviny přírubou na podložce, jak jsou STL uložené, bez podpěr.
   Jediné převisy jsou krátké mosty v zahloubení pro hlavu a v kapse na matici
   (nejvýš asi 6 mm). Zaoblený okraj příruby končí u podložky zkosením 45 stupňů.
-  Zatím nebylo zkušebně tištěno.
+  Vytištěno a namontováno (fotka nahoře).
 - **Sestavení:** potřebuje
   [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib). Naklonuj ji
   vedle tohoto projektu a nadřazenou složku přidej do `OPENSCADPATH`.
