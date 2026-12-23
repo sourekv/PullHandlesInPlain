@@ -6,6 +6,8 @@
 
 ## English
 
+Second use: [the handle in a lid between two battens](LID_EN.md).
+
 Flush pull handle through a door, for FDM printing. Two halves are pushed into
 the cutout from both sides and bolted together with two M3 screws: one half
 holds the socket head screws, the other the hex nuts. The opening goes through,
@@ -42,6 +44,8 @@ and the trim ring covers the edge of the cutout.
   from.
 
 ## Česky
+
+Další použití: [madlo v poklopu mezi dvěma latěmi](LID_CS.md).
 
 Zapuštěné průchozí madlo do dveří pro FDM tisk. Dvě poloviny se zasunou do
 výřezu z obou stran a stáhnou dvěma šrouby M3: v jedné jsou hlavy šroubů, ve

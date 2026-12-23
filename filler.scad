@@ -12,7 +12,7 @@ play     = 0;       // 0: the block is as wide as the gap, so it also sets the b
 length   = 30;      // along the gap, beyond the end of the cutout
 cut_r    = 10.25;   // corner radius of the handle cutout (as in flush_handle.scad)
 tip      = 0.8;     // thickness of the two points that reach into the corners
-height   = 20;      // batten thickness, the block ends flush with it
+height   = 19;      // batten thickness, the block ends flush with it
 chamfer  = 0.6;     // 45 degree chamfer of all edges
 pilot_d  = 2.5;     // pilot hole for a 3 mm wood screw
 
